@@ -1,0 +1,1305 @@
+openapi: 3.0.3
+info:
+  title: Edu System API
+  version: '1.0'
+  description: Education service API
+servers:
+- url: http://localhost:8080
+paths:
+  /api/courses:
+    post:
+      tags:
+      - Courses
+      summary: Create course
+      operationId: createCourse
+      parameters:
+      - in: query
+        name: title
+        required: true
+        schema:
+          type: string
+      - in: query
+        name: description
+        required: true
+        schema:
+          type: string
+      - in: query
+        name: categoryId
+        required: false
+        schema:
+          type: integer
+          format: int64
+          nullable: true
+      - in: query
+        name: teacherId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Course
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Course'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    get:
+      tags:
+      - Courses
+      summary: Get all courses
+      operationId: getAllCourses
+      responses:
+        '200':
+          description: Courses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Course'
+  /api/courses/{id}:
+    get:
+      tags:
+      - Courses
+      summary: Get course by id
+      operationId: getCourse
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Course
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Course'
+        '404':
+          description: Course not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    put:
+      tags:
+      - Courses
+      summary: Update course
+      operationId: updateCourse
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - in: query
+        name: title
+        required: true
+        schema:
+          type: string
+      - in: query
+        name: description
+        required: true
+        schema:
+          type: string
+      - in: query
+        name: teacherId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Course
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Course'
+        '404':
+          description: Course not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    delete:
+      tags:
+      - Courses
+      summary: Delete course
+      operationId: deleteCourse
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '204':
+          description: Deleted
+        '404':
+          description: Course not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+  /api/courses/category/{categoryId}:
+    get:
+      tags:
+      - Courses
+      summary: Get courses by category
+      operationId: getCoursesByCategory
+      parameters:
+      - in: path
+        name: categoryId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Courses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Course'
+  /api/courses/teacher/{teacherId}:
+    get:
+      tags:
+      - Courses
+      summary: Get courses by teacher
+      operationId: getCoursesByTeacher
+      parameters:
+      - in: path
+        name: teacherId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Courses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Course'
+  /api/courses/{courseId}/modules:
+    post:
+      tags:
+      - Courses
+      summary: Add module to course
+      operationId: addModuleToCourse
+      parameters:
+      - in: path
+        name: courseId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - in: query
+        name: title
+        required: true
+        schema:
+          type: string
+      - in: query
+        name: orderIndex
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        '200':
+          description: CourseModule
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseModule'
+        '404':
+          description: Course not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    get:
+      tags:
+      - Courses
+      summary: Get course modules
+      operationId: getCourseModules
+      parameters:
+      - in: path
+        name: courseId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Modules
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CourseModule'
+  /api/courses/{courseId}/tags/{tagId}:
+    post:
+      tags:
+      - Courses
+      summary: Add tag to course
+      operationId: addTagToCourse
+      parameters:
+      - in: path
+        name: courseId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - in: path
+        name: tagId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: OK
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+  /api/users/register:
+    post:
+      tags:
+      - Users
+      summary: Register user
+      operationId: registerUser
+      parameters:
+      - in: query
+        name: name
+        required: true
+        schema:
+          type: string
+      - in: query
+        name: email
+        required: true
+        schema:
+          type: string
+          format: email
+      - in: query
+        name: role
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: User
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '409':
+          description: Email already exists
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+  /api/users/{id}:
+    get:
+      tags:
+      - Users
+      summary: Get user by id
+      operationId: getUserById
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: User
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+  /api/lessons:
+    post:
+      tags:
+      - Lessons
+      summary: Create lesson
+      operationId: createLesson
+      parameters:
+      - in: query
+        name: moduleId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - in: query
+        name: title
+        required: true
+        schema:
+          type: string
+      - in: query
+        name: content
+        required: false
+        schema:
+          type: string
+          nullable: true
+      - in: query
+        name: orderIndex
+        required: false
+        schema:
+          type: integer
+          format: int32
+          nullable: true
+      responses:
+        '200':
+          description: Lesson
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lesson'
+        '404':
+          description: Module not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+  /api/lessons/{id}:
+    get:
+      tags:
+      - Lessons
+      summary: Get lesson
+      operationId: getLesson
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Lesson
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lesson'
+        '404':
+          description: Lesson not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    delete:
+      tags:
+      - Lessons
+      summary: Delete lesson
+      operationId: deleteLesson
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '204':
+          description: Deleted
+  /api/lessons/module/{moduleId}:
+    get:
+      tags:
+      - Lessons
+      summary: Get lessons by module
+      operationId: getLessonsByModule
+      parameters:
+      - in: path
+        name: moduleId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Lessons
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Lesson'
+  /api/lessons/{id}/add:
+    post:
+      tags:
+      - Lessons
+      summary: Update lesson
+      operationId: updateLesson
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - in: query
+        name: title
+        required: false
+        schema:
+          type: string
+          nullable: true
+      - in: query
+        name: content
+        required: false
+        schema:
+          type: string
+          nullable: true
+      - in: query
+        name: orderIndex
+        required: false
+        schema:
+          type: integer
+          format: int32
+          nullable: true
+      responses:
+        '200':
+          description: Lesson
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Lesson'
+        '404':
+          description: Lesson not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+  /api/enrollments:
+    post:
+      tags:
+      - Enrollments
+      summary: Enroll student
+      operationId: enrollStudent
+      parameters:
+      - in: query
+        name: courseId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - in: query
+        name: studentId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Enrollment
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Enrollment'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    delete:
+      tags:
+      - Enrollments
+      summary: Unenroll student
+      operationId: unenrollStudent
+      parameters:
+      - in: query
+        name: courseId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - in: query
+        name: studentId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '204':
+          description: Deleted
+  /api/enrollments/student/{studentId}:
+    get:
+      tags:
+      - Enrollments
+      summary: Get student enrollments
+      operationId: getStudentEnrollments
+      parameters:
+      - in: path
+        name: studentId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Enrollments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Enrollment'
+  /api/enrollments/course/{courseId}:
+    get:
+      tags:
+      - Enrollments
+      summary: Get course enrollments
+      operationId: getCourseEnrollments
+      parameters:
+      - in: path
+        name: courseId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Enrollments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Enrollment'
+  /api/enrollments/student/{studentId}/courses:
+    get:
+      tags:
+      - Enrollments
+      summary: Get courses for student
+      operationId: getStudentCourses
+      parameters:
+      - in: path
+        name: studentId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Courses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Course'
+  /api/enrollments/check:
+    get:
+      tags:
+      - Enrollments
+      summary: Check enrollment
+      operationId: isStudentEnrolled
+      parameters:
+      - in: query
+        name: courseId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - in: query
+        name: studentId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Boolean
+          content:
+            application/json:
+              schema:
+                type: boolean
+  /api/assignments:
+    post:
+      tags:
+      - Assignments
+      summary: Create assignment
+      operationId: createAssignment
+      parameters:
+      - in: query
+        name: lessonId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - in: query
+        name: title
+        required: true
+        schema:
+          type: string
+      - in: query
+        name: description
+        required: true
+        schema:
+          type: string
+      - in: query
+        name: dueDate
+        required: true
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: maxScore
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        '200':
+          description: Assignment
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Assignment'
+  /api/assignments/{id}:
+    get:
+      tags:
+      - Assignments
+      summary: Get assignment
+      operationId: getAssignment
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Assignment
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Assignment'
+        '404':
+          description: Assignment not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+  /api/assignments/lesson/{lessonId}:
+    get:
+      tags:
+      - Assignments
+      summary: Get assignments by lesson
+      operationId: getAssignmentsByLesson
+      parameters:
+      - in: path
+        name: lessonId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Assignments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Assignment'
+  /api/assignments/course/{courseId}:
+    get:
+      tags:
+      - Assignments
+      summary: Get assignments by course
+      operationId: getAssignmentsByCourse
+      parameters:
+      - in: path
+        name: courseId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Assignments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Assignment'
+  /api/assignments/{assignmentId}/submit:
+    post:
+      tags:
+      - Assignments
+      summary: Submit assignment
+      operationId: submitAssignment
+      parameters:
+      - in: path
+        name: assignmentId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - in: query
+        name: studentId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - in: query
+        name: content
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Submission
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Submission'
+  /api/assignments/submissions/{submissionId}/grade:
+    put:
+      tags:
+      - Assignments
+      summary: Grade submission
+      operationId: gradeSubmission
+      parameters:
+      - in: path
+        name: submissionId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - in: query
+        name: score
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - in: query
+        name: feedback
+        required: false
+        schema:
+          type: string
+          nullable: true
+      responses:
+        '200':
+          description: OK
+  /api/assignments/{assignmentId}/submissions:
+    get:
+      tags:
+      - Assignments
+      summary: Get submissions by assignment
+      operationId: getSubmissionsByAssignment
+      parameters:
+      - in: path
+        name: assignmentId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Submissions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Submission'
+  /api/assignments/submissions/student/{studentId}:
+    get:
+      tags:
+      - Assignments
+      summary: Get submissions by student
+      operationId: getSubmissionsByStudent
+      parameters:
+      - in: path
+        name: studentId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Submissions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Submission'
+  /api/quizzes:
+    post:
+      tags:
+      - Quizzes
+      summary: Create quiz
+      operationId: createQuiz
+      parameters:
+      - in: query
+        name: courseModuleId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - in: query
+        name: title
+        required: true
+        schema:
+          type: string
+      - in: query
+        name: timeLimit
+        required: false
+        schema:
+          type: integer
+          format: int32
+          nullable: true
+      responses:
+        '200':
+          description: Quiz
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quiz'
+  /api/quizzes/{quizId}/questions:
+    post:
+      tags:
+      - Quizzes
+      summary: Add question
+      operationId: addQuestion
+      parameters:
+      - in: path
+        name: quizId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - in: query
+        name: text
+        required: true
+        schema:
+          type: string
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Question
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Question'
+  /api/quizzes/questions/{questionId}/options:
+    post:
+      tags:
+      - Quizzes
+      summary: Add answer option
+      operationId: addAnswerOption
+      parameters:
+      - in: path
+        name: questionId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - in: query
+        name: text
+        required: true
+        schema:
+          type: string
+      - in: query
+        name: isCorrect
+        required: true
+        schema:
+          type: boolean
+      responses:
+        '200':
+          description: AnswerOption
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnswerOption'
+  /api/quizzes/{quizId}/take:
+    post:
+      tags:
+      - Quizzes
+      summary: Take quiz
+      operationId: takeQuiz
+      parameters:
+      - in: path
+        name: quizId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - in: query
+        name: studentId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties:
+                type: integer
+                format: int64
+      responses:
+        '200':
+          description: QuizSubmission
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuizSubmission'
+  /api/quizzes/module/{courseModuleId}:
+    get:
+      tags:
+      - Quizzes
+      summary: Get quiz by module
+      operationId: getQuizByModule
+      parameters:
+      - in: path
+        name: courseModuleId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Quiz
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quiz'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+  /api/quizzes/{quizId}/submissions:
+    get:
+      tags:
+      - Quizzes
+      summary: Get quiz submissions
+      operationId: getQuizSubmissions
+      parameters:
+      - in: path
+        name: quizId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Submissions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/QuizSubmission'
+  /api/quizzes/submissions/student/{studentId}:
+    get:
+      tags:
+      - Quizzes
+      summary: Get student quiz submissions
+      operationId: getStudentQuizSubmissions
+      parameters:
+      - in: path
+        name: studentId
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Submissions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/QuizSubmission'
+components:
+  schemas:
+    CourseModule:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        title:
+          type: string
+        orderIndex:
+          type: integer
+          format: int32
+        description:
+          type: string
+      required:
+      - id
+    Tag:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+      required:
+      - id
+    QuizSubmission:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        score:
+          type: integer
+          format: int32
+        takenAt:
+          type: string
+          format: date-time
+      required:
+      - id
+    Submission:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        submittedAt:
+          type: string
+          format: date-time
+        content:
+          type: string
+        score:
+          type: integer
+          format: int32
+        feedback:
+          type: string
+      required:
+      - id
+    Category:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+      required:
+      - id
+    Question:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        text:
+          type: string
+        type:
+          type: string
+      required:
+      - id
+    Enrollment:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        student:
+          $ref: '#/components/schemas/User'
+        enrollDate:
+          type: string
+          format: date
+        status:
+          type: string
+      required:
+      - id
+    UserProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        bio:
+          type: string
+        avatarUrl:
+          type: string
+      required:
+      - id
+    Course:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        title:
+          type: string
+        description:
+          type: string
+        duration:
+          type: string
+        startDate:
+          type: string
+          format: date
+        modules:
+          type: array
+          items:
+            $ref: '#/components/schemas/CourseModule'
+        tags:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tag'
+      required:
+      - id
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+        profile:
+          $ref: '#/components/schemas/UserProfile'
+      required:
+      - id
+    Quiz:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        courseModule:
+          $ref: '#/components/schemas/CourseModule'
+        title:
+          type: string
+        timeLimit:
+          type: integer
+          format: int32
+      required:
+      - id
+    Lesson:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        title:
+          type: string
+        content:
+          type: string
+        orderIndex:
+          type: integer
+          format: int32
+      required:
+      - id
+    Assignment:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        title:
+          type: string
+        description:
+          type: string
+        dueDate:
+          type: string
+          format: date
+        maxScore:
+          type: integer
+          format: int32
+      required:
+      - id
+    CourseReview:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        rating:
+          type: integer
+          format: int32
+        comment:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required:
+      - id
+    AnswerOption:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        text:
+          type: string
+        correct:
+          type: boolean
+      required:
+      - id
+    ApiError:
+      type: object
+      properties:
+        status:
+          type: integer
+          format: int32
+        error:
+          type: string
+        message:
+          type: string
+        path:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+      required:
+      - status
+      - error
+      - message
+tags:
+- name: Courses
+- name: Users
+- name: Lessons
+- name: Enrollments
+- name: Assignments
+- name: Quizzes
